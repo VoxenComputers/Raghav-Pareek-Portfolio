@@ -1,16 +1,20 @@
-"use client";
+﻿"use client";
 
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
 
 export default function About() {
+    const ref = useRef(null);
+    const isInView = useInView(ref, { once: true, amount: 0.1 });
+
     return (
         <section className="py-20 md:py-32 bg-[#121212] text-white overflow-hidden">
             <div className="container mx-auto px-6 md:px-12 relative z-10">
                 <motion.div
-                    initial={{ opacity: 0, y: 50 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, ease: "easeOut" }}
-                    viewport={{ once: false, margin: "-150px" }}
+                    ref={ref}
+                    initial={{ opacity: 0, y: 40 }}
+                    animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+                    transition={{ duration: 0.6, ease: "easeOut" }}
                     className="max-w-4xl mx-auto"
                 >
                     <h2 className="text-4xl md:text-5xl font-bold mb-8 md:mb-12 tracking-tight">
@@ -52,7 +56,7 @@ export default function About() {
                     </div>
 
                     {/* Game Dev Section */}
-                    <div className="mt-16 text-center bg-gradient-to-br from-white/5 to-white/0 p-8 rounded-2xl border border-white/10 backdrop-blur-sm">
+                    <div className="mt-16 text-center bg-white/5 p-8 rounded-2xl border border-white/10 backdrop-blur-sm">
                         <h3 className="text-2xl font-bold text-white mb-4">Aspiring Game Developer</h3>
                         <p className="text-gray-300 text-lg max-w-2xl mx-auto leading-relaxed">
                             Expanding my technical expertise beyond web technologies, I am actively pursuing Game Development. My objective is to leverage my background in systems architecture and performance optimization to engineer immersive, high-fidelity gaming experiences.
